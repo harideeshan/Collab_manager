@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CollabManager</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+</head>
+
+<body>
+    <nav style="background: white; padding: 15px 0; border-bottom: 1px solid var(--border); margin-bottom: 30px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding-top: 0; padding-bottom: 0;">
+            <%= link_to "🚀 Collab Manager", projects_path, style: "font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--text-dark);" %>
+            <div>
+                <%= link_to "My Projects", projects_path, style: "text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem;" %>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <%= yield %>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "collab_manager",
+  "private": true,
+  "dependencies": {
+    "esbuild": "^0.24.2",
+    "sass": "^1.83.1"
+  },
+  "scripts": {
+  "build": "esbuild app/javascript/application.js --bundle --sourcemap --outdir=app/assets/builds --public-path=/assets",
+  "build:css": "sass app/assets/stylesheets/application.css app/assets/builds/application.css --no-source-map"
+}
+}

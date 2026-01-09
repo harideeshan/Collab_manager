@@ -1,0 +1,24 @@
+<div class="header">
+    <h1>My Projects</h1>
+    <%= link_to "New Project", new_project_path, class: "btn-primary" %>
+</div>
+
+<div class="kanban-board">
+    <% @projects.each do |project| %>
+    <div class="task-card">
+        <div style="margin-bottom: 15px;">
+            <strong><%= link_to project.name, project, style: "text-decoration: none; color: var(--text-dark);" %></strong>
+            <p><%= project.description %></p>
+        </div>
+
+        <%# Action Row %>
+        <div style="display: flex; gap: 15px; border-top: 1px solid var(--border); pt: 12px; margin-top: 15px;">
+            <%= link_to "Edit", edit_project_path(project), style: "font-size: 0.8rem; color: var(--primary); text-decoration: none; font-weight: 600;" %>
+
+            <%= button_to "Delete", project, method: :delete, 
+            data: { confirm: "Are you sure?" }, 
+            style: "background: none; border: none; padding: 0; color: #ef4444; font-size: 0.8rem; cursor: pointer; font-weight: 600;" %>
+        </div>
+    </div>
+    <% end %>
+</div>

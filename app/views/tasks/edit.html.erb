@@ -1,0 +1,23 @@
+<div class="container">
+    <h1>Edit Task</h1>
+
+    <%= form_with(model: [@project, @task]) do |f| %>
+    <div style="margin-bottom: 15px;">
+        <%= f.label :title, style: "display: block;" %>
+        <%= f.text_field :title, style: "width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;" %>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <%= f.label :description, style: "display: block;" %>
+        <%= f.text_area :description, style: "width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;" %>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <%= f.label :status, style: "display: block;" %>
+        <%= f.select :status, Task.statuses.keys.map { |s| [s.humanize, s] }, {}, style: "padding: 8px;" %>
+    </div>
+
+    <%= f.submit "Update Task", class: "btn-primary" %>
+    <%= link_to "Cancel", project_path(@project), style: "margin-left: 10px;" %>
+    <% end %>
+</div>

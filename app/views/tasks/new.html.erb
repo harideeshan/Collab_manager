@@ -1,0 +1,29 @@
+<div class="container" style="max-width: 600px; margin: 40px auto;">
+    <div class="task-card" style="cursor: default;">
+        <h1 style="margin-bottom: 20px;">Add New Task</h1>
+
+        <%= form_with(model: [@project, @task]) do |f| %>
+        <div style="margin-bottom: 20px;">
+            <%= f.label :title, style: "display: block; font-weight: 600; margin-bottom: 8px;" %>
+            <%= f.text_field :title, placeholder: "What needs to be done?", style: "width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box;" %>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <%= f.label :description, style: "display: block; font-weight: 600; margin-bottom: 8px;" %>
+            <%= f.text_area :description, placeholder: "Add more details...", rows: 4, style: "width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box;" %>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <%= f.label :status, style: "display: block; font-weight: 600; margin-bottom: 8px;" %>
+            <%= f.select :status, Task.statuses.keys.map { |s| [s.humanize, s] }, {}, style: "width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: white;" %>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <%= f.submit "Create Task", class: "btn-primary", style: "border: none; cursor: pointer;" %>
+
+            <%# This is your NEW BACK OPTION %>
+            <%= link_to "Cancel and Go Back", project_path(@project), style: "text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem;" %>
+        </div>
+        <% end %>
+    </div>
+</div>

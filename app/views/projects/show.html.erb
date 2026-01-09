@@ -1,0 +1,25 @@
+<div style="margin-bottom: 15px;">
+    <%= link_to "← Back to all projects", projects_path, style: "text-decoration: none; color: rgba(255,255,255,0.9); font-size: 0.9rem; font-weight: 600; display: inline-block; padding: 5px 0;" %>
+</div>
+
+<div class="header" style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px; border: none; box-shadow: var(--shadow);">
+    <div>
+        <h1 style="margin: 0; color: var(--text-dark); font-size: 1.8rem;"><%= @project.name %></h1>
+        <p style="color: var(--text-muted); margin: 8px 0 0 0; font-size: 1rem;"><%= @project.description %></p>
+    </div>
+    <%= link_to "Add Task", new_project_task_path(@project), class: "btn-primary" %>
+</div>
+
+<div class="kanban-board" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;">
+    <% Task.statuses.keys.each do |status| %>
+    <div class="column">
+        <h2 style="color: var(--text-dark); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 0.05em; font-weight: 700;">
+            <%= status.humanize %>
+        </h2>
+
+        <div id="tasks_<%= status %>" style="min-height: 150px;">
+            <%= render @project.tasks.where(status: status) %>
+        </div>
+    </div>
+    <% end %>
+</div>
